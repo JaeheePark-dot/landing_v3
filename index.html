@@ -199,7 +199,8 @@ section{padding:44px 0}
 .venn[hidden]{display:none}
 .venn .cap{font-size:13.5px;font-weight:400;line-height:1.6;color:var(--p800);background:var(--p50);border-radius:12px;padding:9px 12px;margin-top:6px}
 .venn .cap b{color:var(--bad);font-weight:800}
-.venn circle{stroke-dasharray:640;stroke-dashoffset:640}
+.venn .cap .key{color:var(--bad);font-weight:800;font-size:1.12em}
+.venn circle{stroke-dasharray:720;stroke-dashoffset:720}
 .venn.draw circle{animation:draw 1.1s ease-out forwards}
 .venn.draw circle+circle{animation-delay:.45s}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -216,13 +217,33 @@ section{padding:44px 0}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .kpi{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 6px;text-align:center}
 .kpi span{display:block;font-size:11.5px;opacity:.75}
-.wait{display:inline-block;min-width:56px;height:20px;border-radius:5px;background:repeating-linear-gradient(90deg,#d9d3d6 0 6px,#e6e1e4 6px 12px);vertical-align:middle;opacity:.9}
-.dash-top .wait{background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 6px,rgba(255,255,255,.12) 6px 12px)}
+.wait{position:relative;display:inline-block;min-width:56px;height:20px;border-radius:6px;vertical-align:middle;overflow:hidden;
+  background:linear-gradient(100deg,#e7e1e4 0%,#e7e1e4 35%,#fff6c2 50%,#e7e1e4 65%,#e7e1e4 100%);background-size:260% 100%;animation:wshim 1.9s ease-in-out infinite}
+@keyframes wshim{0%{background-position:120% 0}100%{background-position:-20% 0}}
+/* 분석 중 점 3개 */
+.wait.dots::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--p700);
+  box-shadow:-9px 0 0 var(--p700),9px 0 0 var(--p700);animation:wdots 1.2s steps(1) infinite}
+@keyframes wdots{0%{box-shadow:-9px 0 0 var(--p700),9px 0 0 rgba(126,26,76,.2);background:rgba(126,26,76,.2)}33%{box-shadow:-9px 0 0 rgba(126,26,76,.2),9px 0 0 rgba(126,26,76,.2);background:var(--p700)}66%{box-shadow:-9px 0 0 rgba(126,26,76,.2),9px 0 0 var(--p700);background:rgba(126,26,76,.2)}}
+/* 상단 칸: 심박 그래프가 흐르는 검사 화면 */
+.dash-top .wait{background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='20' viewBox='0 0 60 20'%3E%3Cpath d='M0 10h18l3-6 4 12 4-14 3 8h28' fill='none' stroke='%23fee500' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 50%/60px 20px;animation:wecg 1.6s linear infinite;box-shadow:inset 0 0 0 1px rgba(254,229,0,.18)}
+@keyframes wecg{to{background-position:-60px 50%}}
+.dash-top .wait::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,13,28,.9),transparent 25%,transparent 75%,rgba(42,13,28,.9))}
+/* 판정 대기 표시등 */
+.live{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.02em}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 0 rgba(254,229,0,.7);animation:blink 1.4s ease-out infinite}
+@keyframes blink{0%{box-shadow:0 0 0 0 rgba(254,229,0,.7)}70%{box-shadow:0 0 0 8px rgba(254,229,0,0)}100%{box-shadow:0 0 0 0 rgba(254,229,0,0)}}
+/* 고른 영역 아이콘 맥박 + 상세 줄 차례로 등장 */
+.mod[aria-expanded=true] .ic{animation:icpulse 1.6s ease-in-out infinite}
+@keyframes icpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.detail.on .prow{animation:rowin .45s ease-out both}
+.detail.on .prow:nth-of-type(2){animation-delay:.08s}.detail.on .prow:nth-of-type(3){animation-delay:.16s}.detail.on .prow:nth-of-type(4){animation-delay:.24s}.detail.on .prow:nth-of-type(5){animation-delay:.32s}
+@keyframes rowin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.prow .wait{min-width:72px;height:22px}
 .waitlbl{display:block;font-size:10.5px;font-weight:800;color:var(--mute);margin-top:3px;letter-spacing:.03em}
 .dash{position:relative}
 .dash::after{content:"";position:absolute;left:0;right:0;top:-80px;height:70px;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(254,229,0,0),rgba(254,229,0,.28) 90%,rgba(254,229,0,0));box-shadow:0 3px 0 0 rgba(254,229,0,.9)}
-.dash.scan::after{animation:dscan 1.8s ease-in-out .2s 1}
-@keyframes dscan{0%{top:-80px;opacity:1}100%{top:100%;opacity:1}}
+.dash.scan::after{animation:dscan 3.4s ease-in-out .2s infinite}
+@keyframes dscan{0%{top:-80px;opacity:1}55%{top:100%;opacity:1}56%,100%{top:100%;opacity:0}}
 .kpi .wait{margin-top:5px;min-width:46px}
 .mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
 .mod{background:#fff;padding:14px 6px 12px;text-align:center;min-height:96px;position:relative}
@@ -343,7 +364,7 @@ footer p+p{margin-top:6px}
   .get b{font-size:13.5px}.frame b{font-size:11.5px}.case h3{font-size:19px}
   .nm strong{font-size:26px}.sticky .k{font-size:14.5px}
 }
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ecg,.btn.pulse,.tease .down,.dash::after{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ecg,.btn.pulse,.tease .down,.dash::after,.wait,.wait::after,.live i,.mod .ic,.prow{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -420,7 +441,7 @@ footer p+p{margin-top:6px}
       <p class="nolot">이름·연락처 입력 없이 카톡으로 바로 상담할 수 있어요</p>
     </div>
     <div class="proof"><span>26회차 유지율 <b>98.7%</b></span><span>보험금 분쟁 <b>0건</b></span><span>저서 출간</span><span>상담비 0원</span></div>
-    <p class="disc"><b>※ 의학적 건강검진이 아닌, 보험 보장 점검입니다.</b> 위 검진 화면은 이해를 돕기 위한 예시입니다.<br>※ 유지율·분쟁 건수의 산출 기준과 시점은 아래 전문가 소개에 표기했습니다.<br>※ 모든 분께 청구 가능한 보험금이 있는 것은 아니며, 가입 내역에 따라 결과가 다릅니다.<br>*상기 내용은 모집종사자의 개인적인 의견으로 계약 체결에 따른 이익 또는 손실은 보험 계약자 및 피보험자에게 귀속됩니다.</p>
+    <p class="disc"><b>※ 의학적 건강검진이 아닌, 보험 보장 점검입니다.</b> 위 검진 화면은 이해를 돕기 위한 예시입니다.<br>※ 유지율·분쟁 건수의 산출 기준과 시점은 아래 전문가 소개에 표기했습니다.<br>※ 모든 분께 청구 가능한 보험금이 있는 것은 아니며, 가입 내역에 따라 결과가 다릅니다.</p>
   </div>
 </section>
 
@@ -457,7 +478,7 @@ footer p+p{margin-top:6px}
         <details><summary></summary><p>표적항암치료, 면역항암치료, 로봇수술 등은 가입한 보험에 따라 보장 여부가 달라집니다. 전용 특약뿐 아니라 기존 실손보험이나 수술비 담보에서도 보장 가능성을 확인해야 합니다.</p></details></div>
     </div>
     <p class="hint3 rv"><svg class="ico"><use href="#i-receipt"/></svg><span>최근 <b style="font-weight:800">3년 안</b>의 치료라면, 지금이라도 청구를 확인해 볼 수 있습니다.<small style="display:block;font-weight:500;font-size:12px;color:var(--sub);margin-top:2px">보험금 청구 가능 기간(소멸시효)과 예외는 사안별로 개별 확인이 필요합니다.</small></span></p>
-    <p class="disc">*상기 내용은 모집종사자의 개인적인 의견으로 계약 체결에 따른 이익 또는 손실은 보험 계약자 및 피보험자에게 귀속됩니다. *보험사 및 상품별로 상이할 수 있으므로 관련한 세부사항은 반드시 해당 약관을 참조하시기 바랍니다. *보험회사 상품별, 성별, 연령, 직업에 따라 가입 가능한 담보와 가입금액, 보험료 등은 달라질 수 있습니다. *실손보험은 가입 시기에 따라 보장내역이 상이할 수 있습니다.</p>
+    <p class="disc">*보험사 및 상품별로 상이할 수 있으므로 관련한 세부사항은 반드시 해당 약관을 참조하시기 바랍니다. *보험회사 상품별, 성별, 연령, 직업에 따라 가입 가능한 담보와 가입금액, 보험료 등은 달라질 수 있습니다. *실손보험은 가입 시기에 따라 보장내역이 상이할 수 있습니다.</p>
     <p class="tease"><small>검진해 보고 나서야 알게 된 분들이 있습니다</small>세 분의 실제 상담 사례<span class="down">↓</span></p>
   </div>
 </section>
@@ -505,7 +526,7 @@ footer p+p{margin-top:6px}
     </article>
   </div>
   <div class="railnav"><button id="prevCase" aria-label="이전 사례">‹</button><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div><button id="nextCase" aria-label="다음 사례">›</button></div>
-  <p class="casebox">※ 실제 상담 사례를 개인정보가 드러나지 않게 정리했습니다. CASE 01은 기존 보험에서 확인해 청구한 사례이고, CASE 02·03은 보장을 정리·확대한 이후 지급된 사례입니다. 실제 점검 결과와 개선 방향은 개인의 가입 내역·건강 상태·소득 상황에 따라 전혀 달라질 수 있습니다. *상기 내용은 모집종사자의 개인적인 의견으로 계약 체결에 따른 이익 또는 손실은 보험 계약자 및 피보험자에게 귀속됩니다. *보험사 및 상품별로 상이할 수 있으므로 관련한 세부사항은 반드시 해당 약관을 참조하시기 바랍니다. *보험회사 상품별, 성별, 연령, 직업에 따라 가입 가능한 담보와 가입금액, 보험료 등은 달라질 수 있습니다.</p>
+  <p class="casebox">※ 실제 상담 사례를 개인정보가 드러나지 않게 정리했습니다. CASE 01은 기존 보험에서 확인해 청구한 사례이고, CASE 02·03은 보장을 정리·확대한 이후 지급된 사례입니다. 실제 점검 결과와 개선 방향은 개인의 가입 내역·건강 상태·소득 상황에 따라 전혀 달라질 수 있습니다. *보험사 및 상품별로 상이할 수 있으므로 관련한 세부사항은 반드시 해당 약관을 참조하시기 바랍니다. *보험회사 상품별, 성별, 연령, 직업에 따라 가입 가능한 담보와 가입금액, 보험료 등은 달라질 수 있습니다.</p>
   <div class="after">
     <div class="bridge"><small>세 분의 차이는, 보장을 확인했느냐였습니다</small><b>그렇다면, <em>내 보험은?</em></b></div>
     <a class="btn k js-kakao" data-loc="cases" href="https://pf.kakao.com/_FFdwxj/chat" target="_blank" rel="noopener">💬 카카오톡 상담으로 간편하게 확인하기</a>
@@ -525,34 +546,34 @@ footer p+p{margin-top:6px}
     </div>
     <div class="venn" id="vb" role="tabpanel">
       <h3>같은 「뇌 보험」이라도</h3>
-      <svg viewBox="0 0 320 210" role="img" aria-label="뇌혈관질환 진단비가 뇌졸중 진단비를 포함하며, 뇌동맥류는 뇌혈관질환 진단비 쪽에만 포함됨">
-        <circle cx="160" cy="108" r="98" fill="#f3e2eb" stroke="#7e1a4c" stroke-width="2.5"/>
-        <circle cx="128" cy="118" r="56" fill="#fff" stroke="#5a1538" stroke-width="2.5" stroke-dasharray="6 4"/>
-        <text x="160" y="32" text-anchor="middle" font-size="13" font-weight="900" fill="#7e1a4c">뇌혈관질환 진단비</text>
-        <text x="128" y="82" text-anchor="middle" font-size="12" font-weight="900" fill="#5a1538">뇌졸중 진단비</text>
-        <text x="128" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1719">뇌출혈</text>
-        <text x="128" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1719">뇌경색</text>
-        <rect x="196" y="104" width="74" height="40" rx="10" fill="#fee500"/>
-        <text x="233" y="122" text-anchor="middle" font-size="13" font-weight="900" fill="#2a0d1c">뇌동맥류 등</text>
-        <text x="233" y="137" text-anchor="middle" font-size="10" font-weight="800" fill="#7e1a4c">CASE 03</text>
+      <svg viewBox="0 0 320 262" role="img" aria-label="뇌혈관질환 진단비가 뇌졸중 진단비를 포함하며, 뇌동맥류는 뇌혈관질환 진단비 쪽에만 포함됨">
+        <text x="160" y="18" text-anchor="middle" font-size="14" font-weight="800" fill="#7e1a4c">뇌혈관질환 진단비</text>
+        <circle cx="160" cy="140" r="112" fill="#f3e2eb" stroke="#7e1a4c" stroke-width="2.5"/>
+        <circle cx="114" cy="140" r="56" fill="#fff" stroke="#5a1538" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <text x="114" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#5a1538">뇌졸중 진단비</text>
+        <text x="114" y="148" text-anchor="middle" font-size="13" font-weight="500" fill="#1b1719">뇌출혈</text>
+        <text x="114" y="168" text-anchor="middle" font-size="13" font-weight="500" fill="#1b1719">뇌경색</text>
+        <rect x="177" y="116" width="92" height="48" rx="10" fill="#fee500"/>
+        <text x="223" y="141" text-anchor="middle" font-size="16" font-weight="900" fill="#d0454c">뇌동맥류 등</text>
+        <text x="223" y="157" text-anchor="middle" font-size="10" font-weight="700" fill="#7e1a4c">CASE 03</text>
       </svg>
-      <p class="cap">작은 원(뇌졸중)만 있으면 뇌동맥류는 <b>빠질 수 있습니다</b></p>
+      <p class="cap">작은 원(뇌졸중)만 있으면 <span class="key">뇌동맥류</span>는 <b>빠질 수 있습니다</b></p>
     </div>
 
     <div class="venn" id="vh" role="tabpanel" hidden>
       <h3>같은 「심장 보험」이라도</h3>
-      <svg viewBox="0 0 320 210" role="img" aria-label="허혈성심장질환 진단비가 급성심근경색 진단비를 포함하며, 협심증은 허혈성심장질환 진단비 쪽에만 포함됨">
-        <circle cx="160" cy="108" r="98" fill="#f3e2eb" stroke="#7e1a4c" stroke-width="2.5"/>
-        <circle cx="128" cy="118" r="56" fill="#fff" stroke="#5a1538" stroke-width="2.5" stroke-dasharray="6 4"/>
-        <text x="160" y="32" text-anchor="middle" font-size="13" font-weight="900" fill="#7e1a4c">허혈성심장질환 진단비</text>
-        <text x="128" y="96" text-anchor="middle" font-size="12" font-weight="900" fill="#5a1538">급성심근경색</text>
-        <text x="128" y="111" text-anchor="middle" font-size="12" font-weight="900" fill="#5a1538">진단비</text>
-        <text x="128" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1719">급성심근경색</text>
-        <rect x="196" y="104" width="74" height="40" rx="10" fill="#fee500"/>
-        <text x="233" y="122" text-anchor="middle" font-size="13" font-weight="900" fill="#2a0d1c">협심증</text>
-        <text x="233" y="137" text-anchor="middle" font-size="10" font-weight="800" fill="#7e1a4c">CASE 01 진단명</text>
+      <svg viewBox="0 0 320 262" role="img" aria-label="허혈성심장질환 진단비가 급성심근경색 진단비를 포함하며, 협심증은 허혈성심장질환 진단비 쪽에만 포함됨">
+        <text x="160" y="18" text-anchor="middle" font-size="14" font-weight="800" fill="#7e1a4c">허혈성심장질환 진단비</text>
+        <circle cx="160" cy="140" r="112" fill="#f3e2eb" stroke="#7e1a4c" stroke-width="2.5"/>
+        <circle cx="114" cy="140" r="56" fill="#fff" stroke="#5a1538" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <text x="114" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#5a1538">급성심근경색</text>
+        <text x="114" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#5a1538">진단비</text>
+        <text x="114" y="163" text-anchor="middle" font-size="13" font-weight="500" fill="#1b1719">급성심근경색</text>
+        <rect x="178" y="117" width="90" height="48" rx="10" fill="#fee500"/>
+        <text x="223" y="142" text-anchor="middle" font-size="19" font-weight="900" fill="#d0454c">협심증</text>
+        <text x="223" y="157" text-anchor="middle" font-size="10" font-weight="700" fill="#7e1a4c">CASE 01 진단명</text>
       </svg>
-      <p class="cap">작은 원(급성심근경색)은 협심증을 <b>보장하지 않습니다</b></p>
+      <p class="cap">작은 원(급성심근경색)은 <span class="key">협심증</span>을 <b>보장하지 않습니다</b></p>
     </div>
     <p class="disc">※ 이해를 돕기 위한 일반적인 보장 범위 예시이며, 실제 지급 여부는 진단명·상병코드·가입한 상품의 약관과 지급 조건에 따라 달라집니다. *보험사 및 상품별로 상이할 수 있으므로 관련한 세부사항은 반드시 해당 약관을 참조하시기 바랍니다.</p>
     <p class="tease"><small>내 보험은 큰 원일까, 작은 원일까?</small>가입 내역을 보면 확인할 수 있습니다<span class="down">↓</span></p>
@@ -567,6 +588,7 @@ footer p+p{margin-top:6px}
     <div class="dash rv">
       <div class="dash-top">
         <div class="tt"><b>📋 ○○○ 님의 보장성적표</b><span class="exlabel">예시 화면</span></div>
+        <span class="live"><i></i>가입 내역 확인 후 판정합니다</span>
         <div class="kpis">
           <div class="kpi"><span>가입 보험</span><i class="wait"></i></div>
           <div class="kpi"><span>월 보험료</span><i class="wait"></i></div>
@@ -653,7 +675,7 @@ footer p+p{margin-top:6px}
       <div class="panel">진단비는 약관에서 정한 진단 기준을 충족하면 정해진 보험금을 받는 방식입니다. 실비는 실제 부담한 병원비를 약관상 한도와 자기부담금에 따라 보상받는 방식이에요. 실비를 여러 개 가입했다고 같은 병원비를 두 배로 받는 것은 아닙니다.
         <table class="mini"><tr><th></th><th>정액 보장</th><th>실손 보장</th></tr><tr><td>받는 돈</td><td>정해진 금액</td><td>쓴 만큼</td></tr><tr><td>여러 개면</td><td>각각 받음</td><td>나눠 받음</td></tr></table>
         <p class="disc">※ 이해를 돕기 위한 일반적인 설명입니다. 실제 보장 여부와 지급 조건은 개별 약관에 따릅니다.</p></div></div>
-    <p class="disc">*상기 내용은 모집종사자의 개인적인 의견으로 계약 체결에 따른 이익 또는 손실은 보험 계약자 및 피보험자에게 귀속됩니다.<br>*실손보험은 가입 시기에 따라 보장 내역이 상이할 수 있습니다.<br>*보험사 및 상품별로 상이할 수 있으므로 관련한 세부사항은 반드시 해당 약관을 참조하시기 바랍니다.</p>
+    <p class="disc">*실손보험은 가입 시기에 따라 보장 내역이 상이할 수 있습니다.<br>*보험사 및 상품별로 상이할 수 있으므로 관련한 세부사항은 반드시 해당 약관을 참조하시기 바랍니다.</p>
   </div>
 </section>
 
@@ -828,7 +850,7 @@ footer p+p{margin-top:6px}
     const start=(auto)=>{
       if(state) return; state=1; hero.classList.add('scanning'); track('ScanStart');
       if(matchMedia('(prefers-reduced-motion: reduce)').matches){ finish(); return; }
-      const t0=performance.now(), D=2400;
+      const t0=performance.now(), D=1300;
       const f=n=>{ const p=Math.min(1,(n-t0)/D); setP(p); if(p<1) requestAnimationFrame(f); else finish(); };
       requestAnimationFrame(f);
     };
@@ -873,7 +895,7 @@ footer p+p{margin-top:6px}
       $$('.mod',mods).forEach((b,j)=>b.setAttribute('aria-expanded', j===i));
       if(i<0){ det.classList.remove('on'); return; }
       const m=MODS[i];
-      det.innerHTML='<h4>'+m.k+'</h4>'+m.rows.map(r=>'<div class="prow">'+r+'<i class="wait"></i></div>').join('');
+      det.innerHTML='<h4>'+m.k+'</h4>'+m.rows.map(r=>'<div class="prow">'+r+'<i class="wait dots"></i></div>').join('');
       det.classList.add('on');
     };
     let cur=0; open(0);
