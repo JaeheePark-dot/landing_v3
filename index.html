@@ -377,6 +377,151 @@ footer p+p{margin-top:6px}
 #pixelChoice button,#pixelNotice button{font:inherit;cursor:pointer;border:1px solid #a56a85;background:#fff;color:#3d1029;border-radius:7px;padding:8px 12px}
 #pixelChoice button:focus-visible,#pixelNotice button:focus-visible{outline:2px solid #7e1a4c;outline-offset:2px}
 #pixelNotice button{margin:8px 0}
+
+/* ===== 2차: 원 애스크 · 이벤트 ===== */
+.ask{margin-top:18px;display:grid;gap:8px}
+.offer{justify-self:center;display:inline-flex;align-items:center;gap:6px;background:#e9f9ef;color:#0b7a3b;border:1.5px solid #9fe0b8;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;letter-spacing:0}
+.offer b{font-weight:900;color:#06873f}
+.howto{font-size:12.5px;line-height:1.55;color:var(--sub);text-align:center;letter-spacing:0}
+.howto b{font-weight:700;color:var(--ink)}
+.on-dark .howto{color:rgba(255,255,255,.7)}.on-dark .howto b{color:#fff}
+.on-dark .offer{background:rgba(3,199,90,.16);color:#bff5d4;border-color:rgba(159,224,184,.45)}.on-dark .offer b{color:#fff}
+.btn.copied{animation:pulse 1.1s ease-out 1}
+.hero .ask{margin-top:16px}
+.offerband{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:16px auto 0;max-width:340px;white-space:nowrap;background:linear-gradient(100deg,#04b552,#19d36e);color:#fff;border-radius:14px;padding:13px 12px;font-size:15.5px;font-weight:600;box-shadow:0 8px 20px rgba(3,179,81,.28);overflow:hidden;letter-spacing:0}
+.offerband b{font-weight:900;font-size:17px}
+@media (max-width:374px){.offerband{font-size:14.5px}.offerband b{font-size:16px}}
+.offerband .ob-tk{width:26px;height:26px;border-radius:50%;background:#fff;color:#04a84c;display:grid;place-items:center;font-weight:900;font-size:14px;flex:0 0 auto}
+.offerband .ob-arw{animation:bob 1.6s ease-in-out infinite;font-weight:900}
+.offerband::after{content:"";position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:obShine 3.2s ease-in-out infinite}
+@keyframes obShine{0%,55%{left:-40%}100%{left:130%}}
+
+.event{background:#fff8ec;background-image:radial-gradient(90% 60% at 50% 0%,#fff 0%,#fff8ec 70%);padding:40px 0 44px;border-top:1px solid #f3e6cf;border-bottom:1px solid #f3e6cf}
+.ev-kick{text-align:center}
+.ev-kick span{display:inline-block;background:var(--p700);color:#fff;font-size:13.5px;font-weight:700;border-radius:999px;padding:6px 14px;letter-spacing:.02em}
+.ev-title{text-align:center;font-size:27px;line-height:1.38;font-weight:700;color:var(--p950);margin-top:14px;letter-spacing:-.01em}
+.ev-title em{font-style:normal;font-weight:900;color:#04a84c;background:linear-gradient(transparent 62%,#c9f3da 62%)}
+.ev-visual{margin:16px auto 4px;max-width:330px}
+.coupon{width:100%;height:auto;display:block;overflow:visible}
+.coupon .cp-body{animation:cpFloat 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes cpFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.coupon .cp-shine{animation:cpShine 3.6s ease-in-out infinite}
+@keyframes cpShine{0%,50%{transform:skewX(-20deg) translateX(0)}100%{transform:skewX(-20deg) translateX(520px)}}
+.ev-cond{text-align:center;font-size:16px;line-height:1.6;color:var(--sub);margin-top:6px}
+.ev-cond b{color:var(--p800);font-weight:800}
+.ev-give{text-align:center;font-size:19px;font-weight:600;color:var(--p950);margin-top:4px}
+.ev-give b{font-weight:900;color:#04a84c;font-size:23px}
+.ev-steps{list-style:none;margin:24px 0 0;display:grid;gap:10px}
+.ev-steps li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #f0e2c8;border-radius:16px;padding:14px}
+.ev-steps .no{flex:0 0 30px;height:30px;border-radius:50%;background:var(--p700);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.ev-steps li>div{flex:1}
+.ev-steps b{display:block;font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.4}
+.ev-steps small{display:block;font-size:13.5px;color:var(--sub);margin-top:2px;line-height:1.5}
+.ev-steps .s1{border:2px solid var(--y);box-shadow:0 6px 16px rgba(254,229,0,.25)}
+.ev-steps .s4 .no{background:#04a84c}
+.mini3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.mini3 span{position:relative;background:var(--p50);border-radius:12px;padding:10px 4px 9px;text-align:center;font-size:12.5px;line-height:1.35;color:var(--p800);font-weight:600}
+.mini3 i{display:block;font-style:normal;font-size:22px;margin-bottom:4px}
+.mini3 span:not(:last-child)::after{content:"›";position:absolute;right:-6px;top:50%;transform:translateY(-50%);color:var(--p700);font-weight:900;font-size:15px;z-index:1}
+.merge-gap{height:1px;background:var(--line);margin:40px 0 36px}
+.gets-in .gets-row{margin:4px 0 18px}
+.result .offer{margin-top:14px}
+.result .howto{color:rgba(255,255,255,.72);margin-top:8px}.result .howto b{color:#fff}
+.sticky .k{flex-direction:column;gap:1px;line-height:1.2}
+.sticky .k .sk1{font-size:15.5px;font-weight:800}
+.sticky .k .sk2{font-size:11.5px;font-weight:600;color:#0b6b35}
+
+@media (prefers-reduced-motion: reduce){.coupon .cp-body,.coupon .cp-shine,.offerband::after,.offerband .ob-arw{animation:none}}
+
+.hev{margin:18px auto 0;max-width:360px;background:#fff8ec;border-radius:20px;padding:16px 14px 12px;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.28);color:var(--p950)}
+.hev-kick{display:inline-block;background:var(--p700);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 12px}
+.hev-title{font-size:22px;line-height:1.38;font-weight:700;margin-top:8px;letter-spacing:-.01em}
+.hev-title em{font-style:normal;font-weight:900;color:#04a84c;background:linear-gradient(transparent 62%,#c9f3da 62%)}
+.hev-vis{max-width:250px;margin:4px auto -4px}
+.hev-cond{font-size:13px;color:var(--sub);line-height:1.5}
+.hev-cond b{color:var(--p800);font-weight:800}
+.sub2{margin-top:26px}
+
+/* 미리보기: 참여 방법 글씨 키움 */
+.ev-steps .no{flex:0 0 34px;height:34px;font-size:17px}
+.ev-steps b{font-size:18.5px}
+.ev-steps small{font-size:15.5px;line-height:1.55}
+.mini3{gap:5px}
+.mini3 span{font-size:14.5px;padding:10px 2px 9px}
+.mini3 i{font-size:26px}
+.howto{font-size:14px}
+
+/* 미리보기: 참여 방법 정렬 통일 */
+.ev-steps{gap:12px}
+.ev-steps li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;align-items:center;border:1.5px solid #efdfc3;border-radius:18px;padding:16px 16px;min-height:110px}
+.ev-steps .no{width:34px;height:34px;align-self:center}
+.ev-steps li>div{min-width:0}
+.ev-steps .s1{border:1.5px solid var(--y);box-shadow:0 0 0 1.5px var(--y),0 6px 16px rgba(254,229,0,.22)}
+.ev-steps .mini3{grid-column:1/-1;margin-top:6px;gap:12px}
+.mini3 span{padding:12px 4px 11px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mini3 span:not(:last-child)::after{right:-10px}
+
+/* 미리보기: 강조 표시 (색마다 뜻 고정) */
+.em-y{color:var(--y)!important;font-weight:800;font-size:1.08em}
+.em-w{color:#fff;font-weight:700}
+.em-p{color:var(--p700);font-weight:700}
+.em-r{color:#d0454c;font-weight:800}
+.em-g{color:#04a84c;font-weight:900}
+.em-num{color:var(--p700);font-weight:900;font-size:1.15em}
+mark.em-mk{background:linear-gradient(transparent 55%,#f6dbe8 55%);color:var(--p700);font-weight:800}
+.final .l1 .em-w{color:#fff}
+
+/* 미리보기: 1단계 3칸 굵게 */
+.ev-steps .mini3 span{font-weight:800;color:var(--p950)}
+.ev-steps .mini3 em.mk{font-style:normal;color:var(--p700)}
+
+/* v3 문구 수정에 필요한 최소 스타일 */
+.ev-title em.em-plum{color:var(--p700);background:linear-gradient(transparent 62%,#f6dbe8 62%)}
+.case-note{margin-top:8px;font-size:14px;color:rgba(255,255,255,.72);letter-spacing:.01em}
+.final .l4{margin-top:14px;font-size:17px;line-height:1.55;color:rgba(255,255,255,.85)}
+.final .l4 b{color:#fff;font-weight:800}
+
+/* 스캔 완료 후 연출: 안내 문구 → 배지 4개 차례로 → 반짝임 */
+.hero .proof span{position:relative;overflow:hidden;opacity:0;transform:translateY(10px) scale(.85)}
+.hero.scanned-done .proof span{animation:bdgPop .45s cubic-bezier(.2,1.6,.4,1) forwards}
+.hero.scanned-done .proof span:nth-child(1){animation-delay:.45s}
+.hero.scanned-done .proof span:nth-child(2){animation-delay:.6s}
+.hero.scanned-done .proof span:nth-child(3){animation-delay:.75s}
+.hero.scanned-done .proof span:nth-child(4){animation-delay:.9s}
+@keyframes bdgPop{to{opacity:1;transform:none}}
+.hero.scanned-done .proof b{animation:bdgGlow .9s ease-out 1 both}
+.hero.scanned-done .proof span:nth-child(1) b{animation-delay:.75s}
+.hero.scanned-done .proof span:nth-child(2) b{animation-delay:.9s}
+.hero.scanned-done .proof span:nth-child(3) b{animation-delay:1.05s}
+.hero.scanned-done .proof span:nth-child(4) b{animation-delay:1.2s}
+@keyframes bdgGlow{0%{text-shadow:0 0 0 rgba(254,229,0,0)}40%{text-shadow:0 0 12px rgba(254,229,0,.95)}100%{text-shadow:0 0 0 rgba(254,229,0,0)}}
+.hero .proof span::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);transform:skewX(-20deg);opacity:0}
+.hero.scanned-done .proof span::after{animation:bdgShine 4s ease-in-out infinite}
+.hero.scanned-done .proof span:nth-child(1)::after{animation-delay:1.8s}
+.hero.scanned-done .proof span:nth-child(2)::after{animation-delay:1.95s}
+.hero.scanned-done .proof span:nth-child(3)::after{animation-delay:2.1s}
+.hero.scanned-done .proof span:nth-child(4)::after{animation-delay:2.25s}
+@keyframes bdgShine{0%{left:-60%;opacity:1}30%{left:130%;opacity:1}31%,100%{left:130%;opacity:0}}
+.hero.scanned-done .scan-done{animation:sdUp .5s ease-out both}
+@keyframes sdUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.scan-done .fing{display:inline-block;animation:bob 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.hero .proof span{opacity:1;transform:none;animation:none!important}.hero .proof span::after,.hero .proof b,.scan-done .fing{animation:none!important}}
+
+/* 미리보기: 배지 2x2 체크 카드 */
+.hero .proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.hero .proof span{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:#fff;padding:12px 12px;border-radius:14px;background:rgba(255,255,255,.13);border:1px solid rgba(254,229,0,.45);letter-spacing:-.01em;white-space:nowrap}
+.hero .proof b{color:var(--y);font-weight:800}
+.hero .proof .lb{font-style:normal}
+.hero .proof .ck{flex:0 0 22px;height:22px;border-radius:50%;background:var(--y);color:var(--p950);font-style:normal;font-weight:900;font-size:13px;display:grid;place-items:center}
+.hero.scanned-done .proof .ck{animation:ckPop .5s cubic-bezier(.2,1.8,.4,1) both}
+.hero.scanned-done .proof span:nth-child(1) .ck{animation-delay:.6s}
+.hero.scanned-done .proof span:nth-child(2) .ck{animation-delay:.75s}
+.hero.scanned-done .proof span:nth-child(3) .ck{animation-delay:.9s}
+.hero.scanned-done .proof span:nth-child(4) .ck{animation-delay:1.05s}
+@keyframes ckPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.hero .scan-done{font-size:16px}
+.hero .scan-done b{color:var(--y)}
+@media (max-width:374px){.hero .proof span{font-size:14px;gap:6px;padding:11px 9px}.hero .proof .ck{flex-basis:20px;height:20px}}
 </style>
 </head>
 <body>
@@ -417,7 +562,7 @@ footer p+p{margin-top:6px}
 <!-- 선택형 광고 측정 안내 (개인정보/준법 검토용 추가 UI) -->
 <aside id="pixelChoice" hidden aria-label="메타 광고 성과 측정 선택">
   <strong>광고 성과 측정 (선택)</strong>
-  <p>허용하시면 광고 효과 측정을 위해 메타 픽셀을 사용합니다. 접속 주소, 브라우저·기기 정보 및 쿠키 등 방문 기록이 Meta에 전달될 수 있습니다. 문진표 응답·보장 정보·카카오톡 상담 내용은 전송하도록 설정하지 않았습니다. 거부해도 상담 이용에 제한이 없습니다. <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta 개인정보처리방침</a></p>
+  <p>허용하시면 광고 효과 측정을 위해 메타 픽셀을 사용합니다. 접속 주소, 브라우저·기기 정보 및 쿠키 등 방문 기록이 Meta에 전달될 수 있습니다. 문진표 응답·보장 정보·카카오톡 상담 내용은 전송하도록 설정하지 않았습니다. 허용하시면 카카오톡 상담 버튼을 눌렀는지 여부가 함께 측정됩니다. 거부해도 상담 이용에 제한이 없습니다. <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta 개인정보처리방침</a></p>
   <div class="pixel-actions">
     <button type="button" id="pixelAllow">허용</button>
     <button type="button" id="pixelDeny">거부</button>
@@ -429,13 +574,48 @@ footer p+p{margin-top:6px}
 <section class="hero" id="top">
   <svg class="ecg" viewBox="0 0 800 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45H120l10-20 12 45 12-60 10 35h150l10-20 12 45 12-60 10 35H520l10-20 12 45 12-60 10 35h236" stroke="#fee500" stroke-width="2.5" fill="none"/></svg>
   <div class="wrap">
-    <div class="center"><span class="badge" id="hBadge">🔍 <b>보험금청구까지 함께 돕는 설계사</b></span></div>
+    <div class="center"><span class="badge" id="hBadge">🔍 <b>놓치고 있는 내 보험금은 없을까?</b></span></div>
     <h1 class="center">
       <span class="l1" id="hL1">몸은 2년마다 검진받으면서</span>
       <span class="l2" id="hL2">보험은 가입하고</span>
       <span class="l3" id="hL3"><span class="u">한 번도 안 보셨나요?</span></span>
     </h1>
-    <p class="sub center">몰라서 <b>청구하지 못한 보험금</b>이 있는지<br>점검해드립니다.</p>
+
+    <div class="hev">
+      <p class="hev-kick">보험 건강검진 특별 이벤트</p>
+      <p class="hev-title">보장성적표도 받고,<br><em>네이버페이 2만원</em>도 받고</p>
+      <div class="hev-vis"><svg class="coupon" viewBox="0 0 320 190" role="img" aria-label="네이버페이 포인트 20,000원 상품권 그림">
+  <defs>
+    <linearGradient id="cpG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19d36e"/><stop offset="1" stop-color="#03b351"/></linearGradient>
+    <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#e9bf55"/><stop offset="1" stop-color="#b8862b"/></linearGradient>
+    <clipPath id="cpClip2"><path d="M30 36h260a14 14 0 0 1 14 14v26a18 18 0 0 0 0 36v26a14 14 0 0 1-14 14H30a14 14 0 0 1-14-14v-26a18 18 0 0 0 0-36V50a14 14 0 0 1 14-14z"/></clipPath>
+  </defs>
+  <g class="cp-body" transform="rotate(-5 160 95)">
+    <path d="M30 36h260a14 14 0 0 1 14 14v26a18 18 0 0 0 0 36v26a14 14 0 0 1-14 14H30a14 14 0 0 1-14-14v-26a18 18 0 0 0 0-36V50a14 14 0 0 1 14-14z" fill="url(#cpG2)"/>
+    <g clip-path="url(#cpClip2)"><rect class="cp-shine" x="-120" y="20" width="60" height="180" fill="rgba(255,255,255,.35)" transform="skewX(-20)"/></g>
+    <line x1="228" y1="46" x2="228" y2="144" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="40" y="74" font-size="15" font-weight="800" fill="#fff" letter-spacing=".5">네이버페이 포인트</text>
+    <text x="38" y="124" font-size="40" font-weight="900" fill="#fff">20,000<tspan font-size="24" dx="2">원</tspan></text>
+    <text x="40" y="148" font-size="11" font-weight="600" fill="rgba(255,255,255,.85)">상담 완료 시 증정</text>
+    <text x="266" y="138" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" letter-spacing="1">POINT</text>
+  </g>
+  <g class="cp-ribbon">
+    <path d="M206 10 C236 40 262 86 312 112" stroke="url(#gold2)" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M248 52 c-26-22-44-10-36 6 8 15 30 6 36-6z" fill="url(#gold2)"/>
+    <path d="M248 52 c10-30 32-34 34-16 2 16-22 22-34 16z" fill="url(#gold2)"/>
+    <path d="M248 52 l-12 40" stroke="url(#gold2)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M248 52 l22 34" stroke="url(#gold2)" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="248" cy="52" r="8" fill="#d4a23c"/>
+  </g>
+</svg></div>
+      <p class="hev-cond">카카오톡 채널 친구 추가 후 보험 건강검진 <b>상담 완료 시</b></p>
+    </div>
+    <div class="cta" id="heroCta">
+      <div class="ask on-dark"><a class="btn k js-kakao js-copy" data-loc="hero" href="https://pf.kakao.com/_FFdwxj/chat" target="_blank" rel="noopener">💬 카톡으로 ‘검진하기’ 보내기</a><p class="howto">누르면 복사돼요 → 카톡 <b>‘계속하기/확인’</b> → <b>붙여넣고 전송</b></p></div>
+      <p class="nolot"><b class="em-w">이름·연락처 입력 없이</b> 카톡으로 바로 상담할 수 있어요</p>
+    </div>
+
+    <p class="sub center sub2">몰라서 <b class="em-y">청구하지 못한 보험금</b>이 있는지<br>점검해드립니다.</p>
 
     <div class="xcard" id="xcard">
       <div class="top">
@@ -456,59 +636,39 @@ footer p+p{margin-top:6px}
       <div class="xstamp" id="xstamp">검진 완료</div>
     </div>
 
-    <button class="btn start" id="startScan">▶ 내 보험 검진 시작 (예시)</button>
-    <p class="scan-done">이건 예시예요. <b>내 보험은 카톡으로 점검해 드릴게요 👇</b></p>
+    <p class="scan-done">이건 예시예요. <b>내 보험도 확인해 보세요 <span class="fing">👇</span></b></p>
 
-    <div class="cta">
-      <a class="btn k js-kakao" data-loc="hero" id="heroCta" href="https://pf.kakao.com/_FFdwxj/chat" target="_blank" rel="noopener">💬 카카오톡 상담으로 간편하게 확인하기</a>
-      <p class="nolot">이름·연락처 입력 없이 카톡으로 바로 상담할 수 있어요</p>
-    </div>
-    <div class="proof"><span>보험금 청구까지 <b>함께</b></span><span>기존 보험 <b>유지 우선</b></span><span>저서 출간</span><span>상담비 0원</span></div>
+    <div class="proof"><span><i class="ck">✓</i><em class="lb">기존 보험 <b>유지 우선</b></em></span><span><i class="ck">✓</i><em class="lb">사전 준비 <b>없이</b></em></span><span><i class="ck">✓</i><em class="lb">상담비 <b>0원</b></em></span><span><i class="ck">✓</i><em class="lb">카톡으로 <b>간편하게</b></em></span></div>
   </div>
 </section>
 
-<!-- ============ S02 결과물 : 보장성적표로 알 수 있는 것 ============ -->
-<section class="gets">
+<!-- ============ EV 이벤트 : 보장성적표 + 네이버페이 ============ -->
+<section class="event" id="event">
   <div class="wrap">
-    <p class="st center">검진 후 받아보시는 것,<br><em>내 보장성적표</em></p>
-    <div class="gets-row">
-      <div class="get"><div class="ic"><svg class="ico"><use href="#i-wallet"/></svg></div><b>내 보험료<br>가입 내역</b><small>몇 개, 매달 얼마</small></div>
-      <div class="get"><div class="ic"><svg class="ico"><use href="#i-list"/></svg></div><b>상황별<br>보장금액</b><small>암·뇌·심장·수술</small></div>
-      <div class="get"><div class="ic"><svg class="ico"><use href="#i-search"/></svg></div><b>중복·공백<br>청구 누락</b><small>새는 곳, 빈 곳</small></div>
-    </div>
-  </div>
-</section>
+    <p class="ev-kick"><span>보험 건강검진 특별 이벤트</span></p>
+    <h2 class="ev-title">카톡 한 줄로 시작하는<br><em class="em-plum">내 보험 건강검진</em></h2>
 
-<!-- ============ S03 고객 고민 ============ -->
-<section>
-  <div class="wrap">
-    <p class="kick center">검진 상담에서 가장 자주 듣는 질문</p>
-    <p class="st center">혹시, 이렇게<br><em>생각하고 계셨나요?</em></p>
-    <div class="tiles">
-      <div class="tile rv"><div class="pic"><svg class="ico"><use href="#i-pill"/></svg></div>
-        <p class="q">약만 먹었는데 진단비가 나올까?</p><p class="a g">→ 약관상 진단 기준을 충족하면 청구 가능</p>
-        <details><summary></summary><p>입원이나 수술을 하지 않아도 약관에서 정한 진단 기준과 지급 조건을 충족하면 진단비를 받을 수 있습니다.</p></details></div>
-      <div class="tile rv"><div class="pic"><svg class="ico"><use href="#i-brain"/></svg></div>
-        <p class="q">뇌·심장 보험이면 다 될까?</p><p class="a b">→ 보장 범위가 다릅니다</p>
-        <details><summary></summary><p>뇌졸중 진단비는 뇌출혈·뇌경색 위주라 뇌동맥류 같은 질환은 빠질 수 있고, 급성심근경색 진단비는 협심증을 보장하지 않습니다. 아래 그림에서 확인해 보세요.</p></details></div>
-      <div class="tile rv"><div class="pic"><svg class="ico"><use href="#i-docs"/></svg></div>
-        <p class="q">실비가 여러 개면 더 받을까?</p><p class="a b">→ 같은 병원비를 두 배로 받는 건 아니에요!</p>
-        <details><summary></summary><p>실비보험을 여러 개 가입해도 같은 병원비를 각각 전액 받을 수는 없어요. 보험사들이 보상할 금액을 나눠 부담하기 때문에 보험료만 더 내고 있을 수도 있습니다.</p></details></div>
-      <div class="tile rv"><div class="pic"><svg class="ico"><use href="#i-device"/></svg></div>
-        <p class="q">예전 암보험, 최신 치료도 될까?</p><p class="a w">→ 가입한 보장에 따라 달라요!</p>
-        <details><summary></summary><p>표적항암치료, 면역항암치료, 로봇수술 등은 가입한 보험에 따라 보장 여부가 달라집니다. 전용 특약뿐 아니라 기존 실손보험이나 수술비 담보에서도 보장 가능성을 확인해야 합니다.</p></details></div>
-    </div>
-    <p class="hint3 rv"><svg class="ico"><use href="#i-receipt"/></svg><span>최근 <b style="font-weight:800">3년 안</b>의 치료라면, 지금이라도 청구를 확인해 볼 수 있습니다.<small style="display:block;font-weight:500;font-size:12px;color:var(--sub);margin-top:2px">보험금 청구 가능 기간(소멸시효)과 예외는 사안별로 개별 확인이 필요합니다.</small></span></p>
-    <p class="disc">*보험사 및 상품별로 상이할 수 있으므로 관련한 세부사항은 반드시 해당 약관을 참조하시기 바랍니다.<br>*실손보험은 가입 시기에 따라 보장내역이 상이할 수 있습니다<br>*상기 내용은 모집종사자의 개인적인 의견으로 계약 체결에 따른 이익 또는 손실은 보험 계약자 및 피보험자에게 귀속됩니다.</p>
-    <p class="tease"><small>검진해 보고 나서야 알게 된 분들이 있습니다</small>세 분의 실제 상담 사례<span class="down">↓</span></p>
+    <ol class="ev-steps">
+      <li class="s1"><span class="no">1</span><div><b>카톡으로 <mark class="em-mk">‘검진하기’</mark> 보내기</b></div>
+        <div class="mini3">
+          <span><i>👆</i><div class="lab">버튼 누르기</div></span>
+          <span><i>✅</i><div class="lab"><em class="mk">‘계속하기’</em><br>또는 <em class="mk">‘확인’</em></div></span>
+          <span><i>📨</i><div class="lab">붙여넣고<br>전송</div></span>
+        </div></li>
+      <li><span class="no">2</span><div><b>가입 내역 확인</b><small>고객 동의 후 가입내역 조회 진행 (조회 방법은 안내드려요)</small></div></li>
+      <li><span class="no">3</span><div><b>검진 결과 설명</b><small>보장성적표로 직접 설명드려요</small></div></li>
+      <li class="s4"><span class="no">4</span><div><b>네이버페이 <span class="em-g">20,000원</span></b><small>상담 완료 시 드려요</small></div></li>
+    </ol>
+    <div class="ask"><a class="btn k js-kakao js-copy" data-loc="event" href="https://pf.kakao.com/_FFdwxj/chat" target="_blank" rel="noopener">💬 카톡으로 ‘검진하기’ 보내기</a><p class="howto">누르면 복사돼요 → 카톡 <b>‘계속하기/확인’</b> → <b>붙여넣고 전송</b></p></div>
   </div>
 </section>
 
 <!-- ============ S04 실제 보상 사례 (스토리보드) ============ -->
 <section class="cases" id="cases">
   <div class="wrap center">
-    <p class="kick" style="color:rgba(255,255,255,.65)">보험은 이미 있었습니다</p>
-    <p class="st">검진해 보니,<br><em style="color:var(--y)">놓치고 있던 보장이 있었습니다</em></p>
+    <p class="kick" style="color:rgba(255,255,255,.65)">보험은 있었지만,</p>
+    <p class="st">어디까지 보장되는지<br><em style="color:var(--y)">모르고 있었습니다</em></p>
+    <p class="case-note">실제 고객님의 보험을 점검해 본 사례입니다.</p>
     <p class="swipe-tip">옆으로 넘겨보세요 →</p>
   </div>
   <div class="rail" id="rail">
@@ -548,16 +708,34 @@ footer p+p{margin-top:6px}
   </div>
   <div class="railnav"><button id="prevCase" aria-label="이전 사례">‹</button><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div><button id="nextCase" aria-label="다음 사례">›</button></div>
   <div class="after">
-    <div class="bridge"><small>세 분의 차이는, 보장을 확인했느냐였습니다</small><b>그렇다면, <em>내 보험은?</em></b></div>
-    <p class="disc">※ 상기 사례는 특정 가입 조건에 따른 예시로, 실제 지급 여부 및 금액은 가입 상품·약관·고지의무 이행 여부 등에 따라 개인별로 달라질 수 있습니다.</p>
-    <a class="btn k js-kakao" data-loc="cases" href="https://pf.kakao.com/_FFdwxj/chat" target="_blank" rel="noopener">💬 카카오톡 상담으로 간편하게 확인하기</a>
+    <div class="bridge"><small>보험은 있는데, 보장은 알고 계신가요?</small><b>그렇다면, <em>내 보험은?</em></b></div>
+    <div class="ask on-dark"><p class="offer">🎁 상담 완료 시 네이버페이 <b>20,000원</b></p><a class="btn k js-kakao js-copy" data-loc="cases" href="https://pf.kakao.com/_FFdwxj/chat" target="_blank" rel="noopener">💬 카톡으로 ‘검진하기’ 보내기</a><p class="howto">누르면 복사돼요 → 카톡 <b>‘계속하기/확인’</b> → <b>붙여넣고 전송</b></p></div>
     <p class="tease"><small>CASE 03은 왜 처음엔 못 받았을까요?</small>같은 「뇌 보험」의 함정<span class="down">↓</span></p>
   </div>
 </section>
 
-<!-- ============ S05 보장 범위 도식 ============ -->
+<!-- ============ S03 고객 고민 ============ -->
 <section class="soft">
   <div class="wrap">
+    <p class="kick center">검진 상담에서 가장 자주 듣는 질문</p>
+    <p class="st center">혹시, 이렇게<br><em>생각하고 계셨나요?</em></p>
+    <div class="tiles">
+      <div class="tile rv"><div class="pic"><svg class="ico"><use href="#i-pill"/></svg></div>
+        <p class="q">약만 먹었는데 진단비가 나올까?</p><p class="a g">→ 약관상 진단 기준을 충족하면 청구 가능</p>
+        <details><summary></summary><p><b class="em-p">입원이나 수술을 하지 않아도</b> 약관에서 정한 진단 기준과 지급 조건을 충족하면 진단비를 받을 수 있습니다.</p></details></div>
+      <div class="tile rv"><div class="pic"><svg class="ico"><use href="#i-brain"/></svg></div>
+        <p class="q">뇌·심장 보험이면 다 될까?</p><p class="a b">→ 보장 범위가 다릅니다</p>
+        <details><summary></summary><p>뇌졸중 진단비는 뇌출혈·뇌경색 위주라 <b class="em-r">뇌동맥류</b> 같은 질환은 빠질 수 있고, 급성심근경색 진단비는 <b class="em-r">협심증</b>을 보장하지 않습니다. 아래 그림에서 확인해 보세요.</p></details></div>
+      <div class="tile rv"><div class="pic"><svg class="ico"><use href="#i-docs"/></svg></div>
+        <p class="q">실비가 여러 개면 더 받을까?</p><p class="a b">→ 같은 병원비를 두 배로 받는 건 아니에요!</p>
+        <details><summary></summary><p>실비보험을 여러 개 가입해도 같은 병원비를 각각 전액 받을 수는 없어요. 보험사들이 보상할 금액을 나눠 부담하기 때문에 <b class="em-p">보험료만 더 내고 있을 수도</b> 있습니다.</p></details></div>
+      <div class="tile rv"><div class="pic"><svg class="ico"><use href="#i-device"/></svg></div>
+        <p class="q">예전 암보험, 최신 치료도 될까?</p><p class="a w">→ 가입한 보장에 따라 달라요!</p>
+        <details><summary></summary><p>표적항암치료, 면역항암치료, 로봇수술 등은 가입한 보험에 따라 보장 여부가 달라집니다. 전용 특약뿐 아니라 <b class="em-p">기존 실손보험이나 수술비 담보에서도</b> 보장 가능성을 확인해야 합니다.</p></details></div>
+    </div>
+    <p class="hint3 rv"><svg class="ico"><use href="#i-receipt"/></svg><span>최근 <b class="em-num">3년 안</b>의 치료라면, 지금이라도 청구를 확인해 볼 수 있습니다.<small style="display:block;font-weight:500;font-size:12px;color:var(--sub);margin-top:2px">보험금 청구 가능 기간(소멸시효)과 예외는 사안별로 개별 확인이 필요합니다.</small></span></p>
+  <!-- ============ S05 보장 범위 도식 ============ -->
+    <div class="merge-gap"></div>
     <p class="kick center">보험 이름은 같아도</p>
     <p class="st center">보장 범위가<br><em>다릅니다</em></p>
 
@@ -579,7 +757,6 @@ footer p+p{margin-top:6px}
         <text x="219" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#7e1a4c">CASE 03</text>
       </svg>
       <p class="cap">작은 원(뇌졸중)만 있으면 <span class="key">뇌동맥류</span>는 <b>빠질 수 있습니다</b></p>
-      <p class="disc">*보험사 및 상품별로 상이할 수 있으므로 관련한 세부사항은 반드시 해당 약관을 참조하시기 바랍니다.</p>
     </div>
 
     <div class="venn" id="vh" role="tabpanel" hidden>
@@ -605,7 +782,12 @@ footer p+p{margin-top:6px}
 <section id="report">
   <div class="wrap">
     <p class="kick center">검진 결과표처럼, 6개 영역을 한 장에</p>
-    <p class="st center">내 보장성적표,<br><em>이렇게 받아보세요</em></p>
+    <p class="st center">매달 내는 보험료,<br><em>나는 어떤 보장을 받고 있을까요?</em></p>
+    <div class="gets-in"><div class="gets-row">
+      <div class="get"><div class="ic"><svg class="ico"><use href="#i-wallet"/></svg></div><b>내 보험료<br>가입 내역</b><small>몇 개, 매달 얼마</small></div>
+      <div class="get"><div class="ic"><svg class="ico"><use href="#i-list"/></svg></div><b>상황별<br>보장금액</b><small>암·뇌·심장·수술</small></div>
+      <div class="get"><div class="ic"><svg class="ico"><use href="#i-search"/></svg></div><b>중복·공백<br>청구 누락</b><small>새는 곳, 빈 곳</small></div>
+    </div></div>
     <div class="dash rv">
       <div class="dash-top">
         <div class="tt"><b>📋 ○○○ 님의 보장성적표</b><span class="exlabel">예시 화면</span></div>
@@ -620,7 +802,7 @@ footer p+p{margin-top:6px}
       <div class="detail" id="detail"></div>
       <p class="cap"><b style="font-weight:700">이 화면은 예시입니다.</b> 회색 칸은 「판정 대기」 상태입니다. 실제 보장성적표는 가입 내역을 확인한 후 안내드립니다. 영역을 누르면 어떤 항목을 보는지 확인할 수 있어요.</p>
     </div>
-    <a class="btn k js-kakao" data-loc="report" style="margin-top:18px" href="https://pf.kakao.com/_FFdwxj/chat" target="_blank" rel="noopener">💬 판정 대기 칸, 내 보험으로 채우기</a>
+    <div class="ask"><p class="offer">🎁 상담 완료 시 네이버페이 <b>20,000원</b></p><a class="btn k js-kakao js-copy" data-loc="report" href="https://pf.kakao.com/_FFdwxj/chat" target="_blank" rel="noopener">💬 카톡으로 ‘검진하기’ 보내기</a><p class="howto">누르면 복사돼요 → 카톡 <b>‘계속하기/확인’</b> → <b>붙여넣고 전송</b></p></div>
     <p class="tease"><small>아직 망설여진다면</small>1분만 체크해 보세요<span class="down">↓</span></p>
   </div>
 </section>
@@ -629,28 +811,14 @@ footer p+p{margin-top:6px}
 <section class="soft" id="check">
   <div class="wrap">
     <p class="clip">📋 1분 보험 문진표</p>
-    <p class="kick center">해당되는 것만 톡 누르세요</p>
-    <p class="st center">10개 중<br><em>몇 개 해당되나요?</em></p>
+    <p class="kick center">10개 항목 중 해당되는 것만 눌러보세요.</p>
+    <p class="st center">내 보험,<br><em>점검이 필요한 상태일까요?</em></p>
     <div class="meter" aria-live="polite"><span class="num"><span id="cnt">0</span><small>/10</small></span><span class="bar"><i id="barFill"></i></span></div>
     <div class="chips" id="chips"></div>
     <div class="result" id="result"><span class="rstamp" id="rstamp">문진 완료</span>
       <p class="lv" id="lv">해당되는 항목을 누르면 결과가 여기에 나옵니다.</p>
       <div class="areas" id="areas"></div>
-      <a class="btn k" id="sendRes" data-loc="selfcheck" href="https://pf.kakao.com/_FFdwxj/chat" target="_blank" rel="noopener">📋 결과 복사하고 카톡 열기</a>
-      <p class="how">카톡 창이 열리면 붙여넣기만 하세요. 자동으로 전송되지는 않습니다.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ S08 상담 절차 ============ -->
-<section>
-  <div class="wrap">
-    <p class="kick center">서류 준비 없이</p>
-    <p class="st center">카톡 한 줄이면<br><em>시작됩니다</em></p>
-    <div class="flow3">
-      <div class="fs"><div class="ic"><svg class="ico"><use href="#i-chat"/></svg></div><span class="k">STEP 1</span><b>카톡 신청</b><small>궁금한 점만<br>편하게</small></div>
-      <div class="fs"><div class="ic"><svg class="ico"><use href="#i-list"/></svg></div><span class="k">STEP 2</span><b>가입 내역 확인</b><small>고객 동의 후<br>가입내역 조회 진행<br>(조회 방법은 안내드려요)</small></div>
-      <div class="fs"><div class="ic"><svg class="ico"><use href="#i-meet"/></svg></div><span class="k">STEP 3</span><b>검진 결과 설명</b><small>보장성적표로<br>만나서 직접 설명</small></div>
+      <p class="offer">🎁 상담 완료 시 네이버페이 <b>20,000원</b></p><a class="btn k js-kakao js-copy" id="sendRes" data-loc="selfcheck" href="https://pf.kakao.com/_FFdwxj/chat" target="_blank" rel="noopener">💬 카톡으로 ‘검진하기’ 보내기</a><p class="howto">누르면 결과까지 복사돼요 → 카톡 <b>‘계속하기/확인’</b> → <b>붙여넣고 전송</b></p>
     </div>
   </div>
 </section>
@@ -658,8 +826,8 @@ footer p+p{margin-top:6px}
 <!-- ============ S09 전문가 신뢰 ============ -->
 <section class="trust">
   <div class="wrap">
-    <p class="kick" style="color:rgba(255,255,255,.65)">상품을 파는 사람이 아니라</p>
-    <p class="st" style="margin-bottom:20px">보험금청구까지 함께 돕는<br><em style="color:var(--y)">설계사 차실장</em></p>
+    <p class="kick" style="color:rgba(255,255,255,.65)">보험 가입부터 보험금 청구까지,</p>
+    <p class="st" style="margin-bottom:20px">보장의 시작과 끝을<br><em style="color:var(--y)">함께합니다.</em></p>
     <div class="me">
       <img src="data:image/jpeg;base64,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" alt="차실장 캐릭터">
       <div><b>차동희 팀장</b><small>에이플러스에셋어드바이저<br>보험대리점 소속 설계사</small></div>
@@ -679,17 +847,16 @@ footer p+p{margin-top:6px}
   <div class="wrap">
     <p class="st center" style="margin-bottom:8px">상담 전,<br><em>가장 많이 묻는 것</em></p>
     <div class="acc"><button><span>상담받으면 보험 바꾸라고 하나요?</span><span class="arw">⌄</span></button>
-      <div class="panel">아닙니다. 위 실제 사례에서도 기존 계약을 일부 유지하고 필요한 부분만 조정했습니다. 보험을 해지하고 새로 가입하면 보험료가 오르거나 가입이 어려워질 수 있어, 기존 계약을 살리는 것을 기본으로 검토합니다. 지금 보험이 충분하다면 “그대로 두세요”라고 말씀드립니다.</div></div>
+      <div class="panel"><b class="em-p">아닙니다.</b> 위 실제 사례에서도 기존 계약을 일부 유지하고 필요한 부분만 조정했습니다. 보험을 해지하고 새로 가입하면 보험료가 오르거나 가입이 어려워질 수 있어, 기존 계약을 살리는 것을 기본으로 검토합니다. 지금 보험이 충분하다면 “그대로 두세요”라고 말씀드립니다.</div></div>
     <div class="acc"><button><span>정말 비용이 안 드나요?</span><span class="arw">⌄</span></button>
-      <div class="panel">네, 보장 점검과 상담은 무료입니다. 전화 상담부터 미팅에서 분석 결과를 설명드리기까지 어떠한 비용도 청구되지 않습니다.</div></div>
+      <div class="panel"><b class="em-p">네, 보장 점검과 상담은 무료입니다.</b> 전화 상담부터 미팅에서 분석 결과를 설명드리기까지 어떠한 비용도 청구되지 않습니다.</div></div>
     <div class="acc"><button><span>보험 서류를 미리 준비해야 하나요?</span><span class="arw">⌄</span></button>
-      <div class="panel">미리 준비하지 않으셔도 됩니다. 상담 과정에서 조회 방법을 안내드리며, 가입 내역을 확인할 수 있으면 점검이 더 정확해집니다.</div></div>
+      <div class="panel"><b class="em-p">미리 준비하지 않으셔도 됩니다.</b> 상담 과정에서 조회 방법을 안내드리며, 가입 내역을 확인할 수 있으면 점검이 더 정확해집니다.</div></div>
     <div class="acc"><button><span>개인정보는 안전한가요?</span><span class="arw">⌄</span></button>
-      <div class="panel">이 페이지에서는 이름·연락처 같은 개인정보를 입력받지 않습니다. 카카오톡이나 전화로 상담하실 때도 보장 점검에 필요한 내용만 여쭤봅니다.</div></div>
+      <div class="panel">이 페이지에서는 이름·연락처 같은 <b class="em-p">개인정보를 입력받지 않습니다.</b> 카카오톡이나 전화로 상담하실 때도 보장 점검에 필요한 내용만 여쭤봅니다.</div></div>
     <div class="acc"><button><span>진단비랑 실비, 뭐가 다른가요?</span><span class="arw">⌄</span></button>
-      <div class="panel">진단비는 약관에서 정한 진단 기준을 충족하면 정해진 보험금을 받는 방식입니다. 실비는 실제 부담한 병원비를 약관상 한도와 자기부담금에 따라 보상받는 방식이에요. 실비를 여러 개 가입했다고 같은 병원비를 두 배로 받는 것은 아닙니다.
+      <div class="panel">진단비는 약관에서 정한 진단 기준을 충족하면 정해진 보험금을 받는 방식입니다. 실비는 실제 부담한 병원비를 약관상 한도와 자기부담금에 따라 보상받는 방식이에요. 실비를 여러 개 가입했다고 같은 병원비를 <b class="em-p">두 배로 받는 것은 아닙니다.</b>
         <table class="mini"><tr><th></th><th>정액 보장</th><th>실손 보장</th></tr><tr><td>받는 돈</td><td>정해진 금액</td><td>쓴 만큼</td></tr><tr><td>여러 개면</td><td>각각 받음</td><td>나눠 받음</td></tr></table></div></div>
-    <p class="disc">*상기 내용은 모집종사자의 개인적인 의견으로 계약 체결에 따른 이익 또는 손실은 보험 계약자 및 피보험자에게 귀속됩니다.</p>
   </div>
 </section>
 
@@ -697,11 +864,12 @@ footer p+p{margin-top:6px}
 <section class="final">
   <svg class="ecg" viewBox="0 0 800 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45H120l10-20 12 45 12-60 10 35h150l10-20 12 45 12-60 10 35H520l10-20 12 45 12-60 10 35h236" stroke="#fee500" stroke-width="2.5" fill="none"/></svg>
   <div class="wrap">
-    <p class="l1">보험료는 이미 매달 내고 계십니다</p>
-    <p class="l2">보험이 없어서가 아니라</p>
-    <p class="l3">확인하지 않아서<br>놓치는 경우가 있습니다</p>
+    <p class="l1">보험료는 <b class="em-w">이미 매달</b> 내고 계십니다</p>
+    <p class="l2">정작 필요할 때,</p>
+    <p class="l3">어떤 보험금을<br>받을 수 있는지<br>알고 계신가요?</p>
+    <p class="l4">지금 내 보험의<br><b>보장성적표</b>를 확인해 보세요.</p>
     <div class="cta">
-      <a class="btn k js-kakao" data-loc="final" href="https://pf.kakao.com/_FFdwxj/chat" target="_blank" rel="noopener">💬 카톡으로 내 보장성적표 확인하기</a>
+      <div class="ask on-dark"><p class="offer">🎁 상담 완료 시 네이버페이 <b>20,000원</b></p><a class="btn k js-kakao js-copy" data-loc="final" href="https://pf.kakao.com/_FFdwxj/chat" target="_blank" rel="noopener">💬 카톡으로 ‘검진하기’ 보내기</a><p class="howto">누르면 복사돼요 → 카톡 <b>‘계속하기/확인’</b> → <b>붙여넣고 전송</b></p></div>
       <a class="btn line js-tel" href="tel:01032070381">📞 전화 상담 010-3207-0381</a>
     </div>
     <p class="hours">평일 09:00~18:00 · 시간 외 카톡은 다음 영업일에 답변드립니다</p>
@@ -710,11 +878,6 @@ footer p+p{margin-top:6px}
 
 <footer>
   <p><b>차실장의 보험살롱</b></p>
-  <p>에이플러스에셋어드바이저 보험대리점 설계사 차동희 (손·생보협회 등록번호 20180674090002호)<br>에이플러스에셋어드바이저 보험대리점 (등록번호 2007078002)</p>
-  <p>* 본 광고는 모집종사자의 개인적인 의견으로, 계약 체결에 따른 이익 또는 손실은 보험 계약자 및 피보험자에게 귀속됩니다.</p>
-  <p>* 보험사 및 상품별로 상이할 수 있으므로, 관련한 세부사항은 반드시 해당 약관을 참조하시기 바랍니다.* 보험회사 상품별, 성별, 연령, 직업에 따라 가입 가능한 담보와 가입금액 보험료 등은 달라질 수 있습니다.</p>
-  <p>* 보험계약자가 기존 보험계약을 해지하고 새로운 보험계약을 체결하는 과정에서<br>1. 질병이력, 연령증가 등으로 가입이 거절되거나 보험료가 인상될 수 있습니다.<br>2. 가입 상품에 따라 새로운 면책기간 적용 및 보장 제한 등 기타 불이익이 발생할 수 있습니다.</p>
-  <p><b>에이플러스에셋 준법감시필 26-1218-2934 (2026.12.18 ~ 2027.12.17)</b><br>본 광고는 광고심의기준을 준수하였으며, 유효기간은 심의일로부터 1년입니다.</p>
   <!-- 광고 측정 설정: 허용/거부 및 철회 가능. 운영 전 개인정보 및 준법 검토 필요 -->
   <div id="pixelNotice" hidden>
     <p>광고 성과 측정은 선택 사항입니다. <span id="pixelStatus" aria-live="polite"></span></p>
@@ -727,25 +890,8 @@ footer p+p{margin-top:6px}
 
 <nav class="sticky">
   <a class="p js-tel" href="tel:01032070381">📞 전화</a>
-  <a class="k js-kakao" data-loc="sticky" href="https://pf.kakao.com/_FFdwxj/chat" target="_blank" rel="noopener">💬 카톡으로 내 보장성적표 확인하기</a>
+  <a class="k js-kakao js-copy" data-loc="sticky" href="https://pf.kakao.com/_FFdwxj/chat" target="_blank" rel="noopener"><span class="sk1">💬 ‘검진하기’ 보내기</span><span class="sk2">상담 완료 시 네이버페이 2만원</span></a>
 </nav>
-
-<div class="modal" id="mNotice" role="dialog" aria-modal="true" aria-label="꼭 알아두실 사항"><div class="box">
-  <h3>⚠️ 꼭 알아두실 사항</h3>
-  <h4>이 페이지의 성격</h4>
-  <p>본 페이지는 보장 구조에 대한 일반 정보 제공과 카카오톡·전화 상담 연결을 위한 페이지이며, 특정 보험상품의 청약을 권유하지 않습니다. 보험료·가입금액·지급 조건은 개인의 나이·성별·직업·건강 상태 및 가입 시점에 따라 달라지므로, 이 페이지에서 확정 안내되지 않습니다.</p>
-  <h4>계약을 검토하실 때</h4>
-  <ul>
-    <li><b>계약 전 알릴 의무</b> — 청약서상 질문에 사실대로 알리지 않으면 보험금 지급이 거절되거나 계약이 해지될 수 있습니다.</li>
-    <li><b>면책·감액기간</b> — 보장 종류에 따라 계약 후 일정 기간은 보장되지 않거나 감액 지급될 수 있습니다.</li>
-    <li><b>기존 계약 해지</b> — 기존 계약을 해지하고 새 계약을 체결하는 과정에서 인수가 거절되거나, 보험료가 인상되거나, 보장 내용이 축소될 수 있습니다.</li>
-    <li><b>중도 해지</b> — 해약환급금은 납입한 보험료보다 적거나 없을 수 있습니다.</li>
-    <li><b>갱신형 보장</b> — 갱신 시점의 연령·위험률 변동에 따라 보험료가 인상될 수 있습니다.</li>
-    <li><b>청약철회</b> — 계약 후 일정 기간 내에는 청약을 철회할 수 있습니다.</li>
-  </ul>
-  <p style="margin-top:10px">보장 내용의 최종 기준은 약관입니다. 계약 체결 전 상품설명서와 약관을 반드시 확인하시기 바랍니다.</p>
-  <button class="btn close">확인</button>
-</div></div>
 
 <div class="modal" id="mTerms" role="dialog" aria-modal="true" aria-label="보험 용어 사전"><div class="box">
   <h3>📖 보험 용어 사전</h3>
@@ -861,6 +1007,38 @@ footer p+p{margin-top:6px}
   // 기존 인터랙션 호출은 유지하되 일절 메타로 보내지 않는다.
   const track = ()=>{};
 
+  /* ===== 2차: 버튼 누르면 ‘검진하기’ 복사 + 카톡 열기 ===== */
+  const copyNow = t=>{
+    let ok=false;
+    try{ const ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,t.length);
+      ok=document.execCommand('copy'); ta.remove(); }catch(e){}
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).catch(()=>{}); ok=true; } }catch(e){}
+    return ok;
+  };
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.js-copy'); if(!b) return;
+    let t='검진하기';
+    if(b.id==='sendRes' && window.__checkCount){ t='검진하기\n문진표 10개 중 '+window.__checkCount()+'개 해당'; }
+    const ok=copyNow(t);
+    toast(ok ? '✅ ‘검진하기’가 복사됐어요! 카톡 채팅창에 붙여넣어 주세요' : '카톡 채팅창에 ‘검진하기’라고 보내주세요');
+    b.classList.remove('copied'); void b.offsetWidth; b.classList.add('copied');
+  });
+
+  /* ===== 2차: 메타 Contact (동의 로직 그대로 · 허용 + 픽셀 실행 중일 때만 · 매개변수 없음 · 클릭 1번에 1회) ===== */
+  {
+    const sentAt=new WeakMap();
+    document.addEventListener('click',e=>{
+      const b=e.target.closest('.js-kakao'); if(!b) return;
+      if(choice!=='allow' || !pixelStarted || !window.fbq) return;
+      const n=Date.now(); if(n-(sentAt.get(b)||0)<1500) return;
+      sentAt.set(b,n);
+      try{ fbq('track','Contact'); }catch(err){}
+    },true);
+  }
+
+
   /* 광고 소재별 히어로 문구: ?h=a (청구 기간형) / ?h=b (사례형) / 없으면 검진 대비형 */
   const HERO = {
     a:{badge:'🔍 <b>보험금청구까지 함께 돕는 설계사</b>', l1:'청구 기간이 지나기 전에', l2:'최근 3년 치료비,', l3:'<span class="u">청구했는지 확인해보세요</span>'},
@@ -901,9 +1079,8 @@ footer p+p{margin-top:6px}
       const f=n=>{ const p=Math.min(1,(n-t0)/D); setP(p); if(p<1) requestAnimationFrame(f); else finish(); };
       requestAnimationFrame(f);
     };
-    $('#startScan').addEventListener('click',()=>start(false));
     /* 페이지가 열리고 2초 뒤 스캔 시작 */
-    setTimeout(()=>start(true),2000);
+    if('IntersectionObserver' in window){ const xo=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ setTimeout(()=>start(true),300); xo.disconnect(); } }),{threshold:.45}); xo.observe($('#xcard')); } else { setTimeout(()=>start(true),2000); }
   }
 
   /* 사례 캐러셀 */
@@ -988,14 +1165,8 @@ footer p+p{margin-top:6px}
       $('#rstamp').classList.toggle('on', n>=1);
     };
     chips.addEventListener('click',e=>{ const c=e.target.closest('.chip'); if(!c) return; c.setAttribute('aria-pressed', c.getAttribute('aria-pressed')!=='true'); render(); });
-    $('#sendRes').addEventListener('click',()=>{
-      const p=picked(); const a=areasOf(p);
-      track('SelfCheckResult');
-      const text='[1분 보험 문진표] 10개 중 '+p.length+'개 해당했어요.'+(a.length?' 확인하고 싶은 곳: '+a.join(', ')+'.':'')+' 내 보장성적표 받아보고 싶습니다.';
-      const fail=()=>toast('복사가 되지 않았어요. 카톡 창에 해당 개수('+p.length+'개)를 직접 적어 주세요');
-      try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(()=>toast('결과가 복사됐어요. 카톡 창에 붙여넣기 해주세요'),fail); } else { fail(); } }catch(e){ fail(); }
-    });
     render();
+    window.__checkCount = ()=>picked().length;
   }
 
   /* 뇌·심장 탭 */
